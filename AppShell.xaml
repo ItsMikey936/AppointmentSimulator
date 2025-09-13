@@ -11,4 +11,8 @@
         ContentTemplate="{DataTemplate pages:MainPage}"
         Route="MainPage" />
 
+    <ShellContent Title="Agregar Cita"
+              ContentTemplate="{DataTemplate pages:AddNewAppointmentPage}"
+              Route="AddNewAppointmentPage" />
+
 </Shell>

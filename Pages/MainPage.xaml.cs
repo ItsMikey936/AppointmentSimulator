@@ -1,4 +1,5 @@
 ﻿using AppointmentSimulator.Models;
+using AppointmentSimulator.ViewModels;
 
 namespace AppointmentSimulator.Pages
 {
@@ -7,8 +8,12 @@ namespace AppointmentSimulator.Pages
         public MainPage()
         {
             InitializeComponent();
-            AppointmentsCollectionView.ItemsSource = GlobalData.Appointments;
+            BindingContext = new AppointmentViewModel(); 
         }
 
+        private async void OnAddAppointmentClicked(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new AddNewAppointmentPage());
+        }
     }
 }
