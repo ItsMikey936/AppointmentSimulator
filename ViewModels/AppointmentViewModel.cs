@@ -38,6 +38,7 @@ namespace AppointmentSimulator.ViewModels
         public AppointmentViewModel()
         {
             AddAppointmentCommand = new Command(AddAppointment);
+            DeleteAppointmentCommand = new Command(DeleteAppointment);
         }
 
         void AddAppointment()
@@ -84,6 +85,12 @@ namespace AppointmentSimulator.ViewModels
 
             Appointments.Add(newAppointment);
             ClearFields();
+        }
+
+        void DeleteAppointment()
+        {
+            if (SelectedAppointment != null)
+                Appointments.Remove(SelectedAppointment);
         }
 
         void ShowAlert(string message) =>
